@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(to right, #ff9a9e, #fad0c4);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 3em;
+      color: white;
+      text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+      animation: float 3s ease-in-out infinite;
+      margin-top: 20px;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-15px); }
+    }
+
+    #book {
+      width: 600px;
+      height: 400px;
+      margin: 50px auto;
+    }
+
+    .page {
+      background: #fff;
+      padding: 40px;
+      font-size: 1.2em;
+      line-height: 1.5;
+      box-shadow: 0 0 10px rgba(0,0,0,0.3);
+    }
+
+    #controls {
+      margin-top: 20px;
+    }
+
+    button {
+      background: #ff6f91;
+      border: none;
+      padding: 10px 20px;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      margin: 5px;
+    }
+
+    button:hover {
+      background: #ff3f6c;
+    }
+
+    #musicBtn {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: #fff;
+      color: #ff3f6c;
+    }
+  </style>
+
+  <!-- Thư viện jQuery & turn.js cho flipbook -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/turn.js/4/turn.min.js"></script>
+
+  <!-- Thư viện confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+  <h1>🎂 Happy Birthday 🎂</h1>
+
+  <!-- Flipbook -->
+  <div id="book">
+    <div class="page">Trang 1<br><br>Chúc bạn sinh nhật vui vẻ, tràn đầy hạnh phúc! 🎉</div>
+    <div class="page">Trang 2<br><br>Cầu mong mọi điều tốt đẹp nhất sẽ đến với bạn 🌈</div>
+    <div class="page">Trang 3<br><br>Luôn khỏe mạnh, thành công và mỉm cười mỗi ngày 💪</div>
+    <div class="page">Trang 4<br><br>Tình bạn, tình yêu và gia đình luôn ở bên bạn ❤️</div>
+    <div class="page">Trang 5<br><br>Happy Birthday to you!!! 🥳🎂🎁</div>
+  </div>
+
+  <!-- Nút lật trang -->
+  <div id="controls">
+    <button onclick="$('#book').turn('previous')">⬅️ Trang trước</button>
+    <button onclick="$('#book').turn('next')">Trang sau ➡️</button>
+  </div>
+
+  <!-- Nhạc nền -->
+  <audio id="bgMusic" loop>
+    <source src="https://www2.cs.uic.edu/~i101/SoundFiles/HappyBirthday.mid" type="audio/midi">
+  </audio>
+  <button id="musicBtn" onclick="toggleMusic()">🔊 Bật/Tắt nhạc</button>
+
+  <script>
+    // Khởi tạo flipbook
+    $("#book").turn({
+      width: 600,
+      height: 400,
+      autoCenter: true
+    });
+
+    // Confetti khi mở trang
+    function fireConfetti() {
+      confetti({
+        particleCount: 150,
+        spread: 80,
+        origin: { y: 0.6 }
+      });
+    }
+    fireConfetti();
+    setTimeout(fireConfetti, 2000);
+
+    // Nhạc nền
+    const music = document.getElementById("bgMusic");
+    let isPlaying = false;
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+      } else {
+        music.play();
+      }
+      isPlaying = !isPlaying;
+    }
+  </script>
+</body>
+</html>
